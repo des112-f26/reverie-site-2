@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reverie — a deeper look into your own memories</title>
+<meta name="description" content="Reverie by Kelly Luo (DES 112): an interface that gathers your memories into glowing orbs, tinted by feeling and grouped by the chapters of your life.">
+<meta name="theme-color" content="#12101B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reverie — a deeper look into your own memories">
+<meta property="og:description" content="Research, process and the app behind Reverie, a reflective interface for remembered time.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&amp;family=Instrument+Serif:ital@1&amp;family=Italiana&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#12101B}
+a{color:#D6D1E4}a:hover{color:#FFFFFF}
+html{scroll-behavior:smooth}
+.ph{border:1px dashed rgba(214,209,228,.45);border-radius:8px;padding:1px 6px;color:#D6D1E4}
+.btn:hover{filter:brightness(1.12)}
+.ghost:hover{background:rgba(255,255,255,.12)!important}
+.breathe{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.breathe{animation:none}}
+html{-webkit-text-size-adjust:100%}
+img,video,svg{max-width:100%}
+a:focus-visible{outline:2px solid #F1EEF8;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+section[id],header[id]{scroll-margin-top:16px}
+h1,h2,h3,h4,p,li,figcaption{overflow-wrap:break-word}
+@media (max-width:600px){
+  nav{justify-content:center!important}
+  nav > div{justify-content:center;gap:0 14px!important}
+  #top{text-align:left;gap:36px!important}
+}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #12101B; color: #F1EEF8; font-family: 'Outfit', system-ui, sans-serif; font-weight: 300; overflow-x: clip; position: relative">
+
+<div aria-hidden="true" style="position: absolute; left: -20%; top: -400px; width: 70%; height: 1100px; border-radius: 50%; background: #2A2350; filter: blur(140px); opacity: .7; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; right: -20%; top: 200px; width: 60%; height: 900px; border-radius: 50%; background: #3A1F3E; filter: blur(150px); opacity: .55; pointer-events: none"></div>
+
+<!-- NAV -->
+<nav aria-label="Sections" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
+<a href="#top" aria-label="Reverie, back to top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<img src="assets/reverie-icon.jpg" alt="" width="36" height="36" style="width: 36px; height: 36px; border-radius: 9px; display: block">
+<img src="assets/reverie-wordmark.png" alt="" width="95" height="28" style="height: 28px; width: auto; display: block">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 15px">
+<a href="#question" style="text-decoration: none; padding: 12px 2px">Question</a>
+<a href="#research" style="text-decoration: none; padding: 12px 2px">Research</a>
+<a href="#process" style="text-decoration: none; padding: 12px 2px">Process</a>
+<a href="#app" style="text-decoration: none; padding: 12px 2px">The app</a>
+</div>
+</nav>
+
+<!-- 1 HERO -->
+<header id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(40px, 8vw, 110px) clamp(20px, 5vw, 48px) clamp(64px, 10vw, 140px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3ADC6"><font color="#d6d1e4">KELLY LUO</font> · DES 112&nbsp;</p>
+<h1 style="margin: 0; line-height: 0"><img src="assets/reverie-wordmark.png" alt="reverie" style="width: min(560px, 100%); height: auto; display: block; margin-left: -1.5%"></h1>
+<p style="margin: 0; max-width: 640px; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; color: #E4E0EF">A deeper look into your own memories: each moment a glowing orb, tinted by how it felt and gathered with the chapters of your life, so you can drift back and step inside.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a class="btn" href="https://des112-f26.github.io/reverie-site/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F1EEF8; color: #12101B; text-decoration: none; font-size: 16px; font-weight: 500">
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>Open the live demo</a>
+<a class="ghost" href="https://github.com/des112-f26/reverie-site" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.05); color: #F1EEF8; text-decoration: none; font-size: 16px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg><span>GitHub repo</span></a>
+</div>
+</div>
+<div style="flex: 1 1 300px; display: flex; justify-content: center">
+<img class="breathe" src="assets/reverie-icon.jpg" alt="The Reverie app icon: four glowing memory orbs in gold, pink, violet and teal" style="width: min(400px, 76vw); aspect-ratio: 1; border-radius: 22%; display: block; box-shadow: 0 0 120px rgba(255,194,74,.22), 0 0 60px rgba(242,135,163,.2), 0 30px 80px rgba(0,0,0,.5)">
+</div>
+</header>
+
+<main>
+<!-- 2 QUESTION -->
+<section id="question" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 48px); border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 40px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3ADC6"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #A58CFF; box-shadow: 0 0 10px #A58CFF"></span>01 · The question</p>
+<h2 style="margin: 0; max-width: 980px; font-size: clamp(32px, 5vw, 60px); font-weight: 200; line-height: 1.1; letter-spacing: -0.015em">A calendar keeps time, but memory keeps meaning.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 4vw, 32px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<h3 style="margin: 0; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #A58CFF; font-weight: 400">GOAL</h3>
+<p style="margin: 0; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.5">Reverie asks what an interface for <em>remembered</em> time would look like if it followed feeling instead of the clock.&nbsp;<br><br>Reverie is a reflective interface that lets people reflect, revisit, and re-experience memorable milestones and moments. Through human temporal awareness, Reverie organizes your life into tangible slivers of time to reminisce on the past.&nbsp;</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 4vw, 32px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<h3 style="margin: 0; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: #F287A3; font-weight: 400">FOR WHO?</h3>
+<p style="margin: 0; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.5"><span>People with thousands of photos and no way back into them: adults who scroll past years of their camera roll, and anyone holding onto someone they've lost.&nbsp;<br></span><font color="#d6d1e4"><br>Reverie targets reflective individuals who want to organize past moments of their life into a tangible interface.&nbsp;&nbsp;</font></p>
+</div>
+</div>
+</section>
+
+<div class="wrap" style="padding-bottom: clamp(48px, 7vw, 96px)">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video src="assets/reverie-demo.mp4" poster="assets/reverie-demo-poster.jpg" controls muted playsinline preload="none" aria-label="Screen recording of Reverie: one complete flow through the app" style="display: block; width: 100%; height: auto; aspect-ratio: 2410 / 1500; border-radius: 24px; background: #0B0A12; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.45)"></video>
+
+</figure>
+</div>
+
+<!-- 3 RESEARCH -->
+<section id="research" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 48px); border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3ADC6"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #5CCFC2; box-shadow: 0 0 10px #5CCFC2"></span>02 · Research</p>
+<h2 style="margin: 0; font-size: clamp(32px, 5vw, 60px); font-weight: 200; line-height: 1.1; letter-spacing: -0.015em">Five conversations, five cultures of time</h2>
+</div>
+
+
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 300">User Interview</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: rgba(255,194,74,.08); border: 1px solid rgba(255,194,74,.3)"><span style="font-size: 32px; font-weight: 200; color: rgb(255, 194, 74)">1</span><span style="font-size: 18px; font-weight: 400"><font color="#d6d1e4">What does time mean to you?</font></span></li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: rgba(242,135,163,.08); border: 1px solid rgba(242,135,163,.3); font-size: 13px"><span style="font-size: 32px; font-weight: 200; color: rgb(242, 135, 163)">2</span><span style="font-size: 18px; font-weight: 400"><font color="#d6d1e4">What concepts, items, objects, symbols, do you think of when hearing the word time?</font></span><span style="font-size: 15px; line-height: 1.5; color: rgb(214, 209, 228)"><br></span></li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: rgba(92,207,194,.08); border: 1px solid rgba(92,207,194,.3)"><span style="font-size: 32px; font-weight: 200; color: rgb(92, 207, 194)">3</span><span style="font-size: 18px; font-weight: 400"><font color="#d6d1e4">How does your concept of time reflect into your life? How do you interact with it?</font></span><span style="font-size: 15px; line-height: 1.5; color: rgb(214, 209, 228)"><br></span></li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: rgba(165,140,255,.08); border: 1px solid rgba(165,140,255,.3)"><span style="font-size: 32px; font-weight: 200; color: rgb(165, 140, 255)">4</span><span style="font-size: 18px; font-weight: 400"><font color="#d6d1e4">What are some of your most used interfaces and why? What are your favorite features from them?</font></span><span style="font-size: 15px; line-height: 1.5; color: rgb(214, 209, 228)"><br></span></li>
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: rgba(127,162,220,.08); border: 1px solid rgba(127,162,220,.3)"><span style="font-size: 32px; font-weight: 200; color: rgb(127, 162, 220)">5</span><span style="font-size: 18px; font-weight: 400"><font color="#d6d1e4">How do you spend or manage your time? What do you prioritize?</font></span><span style="font-size: 15px; line-height: 1.5; color: rgb(214, 209, 228)"><br></span></li>
+</ol>
+</div><article style="display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; border: 1px solid rgba(92,207,194,.4); background: rgba(92,207,194,.07)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">What they had in common</p>
+<div style="margin: 0; font-size: clamp(16px, 2vw, 19px); line-height: 1.5"><ul style="margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px"><li><font color="#d6d1e4">many callbacks to natural or historical methods of time-measurement (solar system, seasons, zodiacs, star positioning, etc.)</font></li><li><font color="#d6d1e4">common symbols include: clocks, sun/moon, tree rings, alarms, digital reminders, calendars&nbsp;</font></li><li><font color="#d6d1e4">many use time interfaces for productivity + time-management for the future&nbsp;</font></li></ul><div style="margin-top: 12px; color: #D6D1E4">Social aspect of time:&nbsp;<br>- spending time with other people&nbsp;<br>- looking back on past photos and reminiscing what happened that day</div></div>
+</article>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 300">Cultural Time</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<article style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">SWAHILI TIME</p>
+<h4 style="margin: 0; font-size: 22px; font-weight: 400"><font color="#d6d1e4">The day is split into two 12-hour halves.&nbsp;</font></h4>
+
+
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6D1E4">6am marks the beginning of the day; 7am is equivalent to 1:00 <i>saa</i></p></article>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">ALMANACS</p>
+<h4 style="margin: 0; font-size: 22px; font-weight: 400"><font color="#d6d1e4">Astronomical calculations of earthly and spatial movements&nbsp;</font><br></h4>
+
+
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6D1E4">Determines weather conditions, hours of sun, eclipses, and tides. Used by farmers and astrologists.</p></article>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">MODERN CULTURE</p>
+<h4 style="margin: 0; font-size: 22px; font-weight: 400"><span><span style="background-color: transparent; font-variant: normal; vertical-align: baseline; text-wrap-mode: wrap"><font color="#d6d1e4">Photo capturing, digital diaries</font></span></span></h4>
+
+
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6D1E4">Keeping track of time through experiences that can be shared online. Apps utilize their Streaks feature and daily time receipts to keep users engaged. Good for looking back on specific dates.&nbsp;</p></article>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">EGYPTIAN WATER CLOCKS</p>
+<h4 style="margin: 0; font-size: 22px; font-weight: 400"><span><span style="background-color: transparent; font-variant: normal; vertical-align: baseline; text-wrap-mode: wrap"><font color="#d6d1e4">Measurement through the controlled flow of water through ceramic/stone vessels</font></span></span></h4>
+
+
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6D1E4">As water levels decrease, the vessel displays how much time has passed through its inner markings as the water evaporates.</p></article>
+<article style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5CCFC2">ART</p>
+<h4 style="margin: 0; font-size: 22px; font-weight: 400"><font color="#d6d1e4">Personification, shifting light, motion, decaying materials</font></h4>
+
+
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6D1E4">Time is measured though a sequence of (historical) events or through wear and tear of the material. Materials used in the pieces also serve as a reference for what era it was created, and the topics it is addressing.&nbsp;</p></article>
+
+</div>
+</div></section>
+
+<!-- 5 PROCESS -->
+<section id="process" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 48px); border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3ADC6"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: rgb(242, 135, 163); box-shadow: rgb(242, 135, 163) 0px 0px 10px"></span>03 · Process</p>
+<h2 style="margin: 0; font-size: clamp(32px, 5vw, 60px); font-weight: 200; line-height: 1.1; letter-spacing: -0.015em">Designing by writing</h2>
+<p style="margin: 0; max-width: 760px; font-size: 19px; line-height: 1.55; color: #D6D1E4">Every version began as a written prompt in Claude Design. Four versions in four weeks moved the idea from reading nature's clocks, to keeping a daily rhythm, to drifting through memory.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px">
+<li style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #B3ADC6">Version 1 · Nov 2</p>
+<h3 style="margin: 0; font-size: 30px; font-weight: 300">Slow Clock</h3>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #0D0D0B; color: #ECE6D8; border: 1px solid rgba(255,255,255,.12)"><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px">Slow Clock</span><span style="display: flex; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #0D0D0B; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #ECE6D8; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #C8A665; border: 1px solid rgba(255,255,255,.2)"></span></span></div>
+<a href="https://claude.ai/artifact/GvYyNMZMv7ijzMwphyAYDw" target="_blank" rel="noopener" style="font-size: 15px; padding: 10px 0">Open this version</a>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08)">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9E98B4">Key prompt</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E4E0EF"><i><font color="#d6d1e4">r</font><span>eference this image to create an app that measures time through abstract means: space, the stars, positioning of the sun, seasons, animal internal cycles, and other organic/natural processes. It must evoke a sense of abstractness while also evoking a sense of relaxedness . Aesthetics should be simple yet engaging</span></i></p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What came out:</strong> A desktop clock with no numbers. Time is told by the sun, the moon, the season and a hare: things that keep time without counting.</p>
+</div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #B3ADC6">Version 2 · Nov 2</p>
+<h3 style="margin: 0; font-size: 30px; font-weight: 300">Slow Almanac</h3>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #0F121A; color: #E7E2D6; border: 1px solid rgba(255,255,255,.12)"><span style="font-family: 'Italiana', Georgia, serif; font-size: 26px">Almanac</span><span style="display: flex; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #0F121A; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #E7E2D6; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #CFAE72; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #D29A86; border: 1px solid rgba(255,255,255,.2)"></span></span></div>
+<a href="https://claude.ai/artifact/Ki5zabWo7VyqrGQqpB9zJ7" target="_blank" rel="noopener" style="font-size: 15px; padding: 10px 0">Open this version</a>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08)">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9E98B4">Key prompt</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E4E0EF"><font color="#d6d1e4">a request to change Slow Clock into a mobile app</font></p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What came out:</strong> The clock moved to the phone: five dials along the thumb bar, with a background that shifts with the sun’s height in the sky.</p><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What changed:</strong>&nbsp;An added feature for keeping track of nature's rhythms and the body.&nbsp;</p>
+
+</div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #B3ADC6">Version 3 · Nov 16–23</p>
+<h3 style="margin: 0; font-size: 30px; font-weight: 300">Felt Time</h3>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #F5EDE2; color: #3A2A1F; border: 1px solid rgba(255,255,255,.12)"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600">Felt Time</span><span style="display: flex; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #F6D9A8; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #A9502F; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #C9D6BF; border: 1px solid rgba(255,255,255,.2)"></span></span></div>
+<a href="https://claude.ai/artifact/P4KMpgP7GLPrXrhdkh6xxj" target="_blank" rel="noopener" style="font-size: 15px; padding: 10px 0">Open this version</a>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08)">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9E98B4">Key prompt</p>
+<div style="margin: 0; font-size: 14px; line-height: 1.55; color: #E4E0EF"><p dir="ltr" style="white-space: pre-wrap; font-style: italic">Topics I want to investigate:</p><ul dir="ltr"><li style="font-style: italic">Temporal awareness<br></li><li style="font-style: italic">Visualizing time in the form of analogies and graphics rather than numbers</li><li style="font-style: italic"><p dir="ltr" style="white-space: pre-wrap; font-style: italic">Productivity, travel, duration for specific tasks</p></li><li style="font-style: italic"><p dir="ltr" style="white-space: pre-wrap"><span style="white-space: normal">Internal sense of time through event sequences + perception of time-progression</span></p></li><li style="font-style: italic">Time as a chunk of memories</li><li style="font-style: italic">The past and present rather than predictions of the future</li></ul><p dir="ltr" style="white-space: pre-wrap; font-style: italic">turn this into an interface</p></div>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What came out:</strong> A cozy journal for the rhythm of your days: Today, Rhythm, New, Journal and Tonight, plus a Spiral where each turn is one day. Five side explorations tested felt vs. clock time, duration as analogy, weeks as memory and calibrating your inner clock.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What changed:</strong>&nbsp;A more personal take on how time is measured individually. Digital journal, calendar, option to create new entries, and more.&nbsp;</p>
+</div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #B3ADC6">Version 4 · Nov 30</p>
+<h3 style="margin: 0; font-size: 30px; font-weight: 300">Reverie</h3>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #12101B; color: #F1EEF8; border: 1px solid rgba(255,255,255,.12)"><span style="font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 200">reverie</span><span style="display: flex; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FFC24A; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #F287A3; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #5CCFC2; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #A58CFF; border: 1px solid rgba(255,255,255,.2)"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: #7FA2DC; border: 1px solid rgba(255,255,255,.2)"></span></span></div>
+<a href="https://claude.ai/artifact/TdyaKdu9yaMTSL7hDYRTj3" target="_blank" rel="noopener" style="font-size: 15px; padding: 10px 0">Open this version</a>
+</div>
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px 20px; border-radius: 16px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08)">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9E98B4">Key prompt</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #E4E0EF; font-style: italic">A reflective interface to reminisce, recall, and re-experience past memories and major-life events. The interface measures time through the user’s temporal awareness of milestones throughout their life, allowing them to re-visit specific phases, moments, and situations. This interface is built around the social construct of time, where the present is forever a fleeting moment.</p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E4E0EF"><strong style="font-weight: 500">What came out:</strong> A constellation of memory orbs, clustered by life chapter and tinted by feeling, with search by date or person, photo import and a full-screen Re-experience.</p>
+<p style="margin: 0; font-size: 17px"><b>What changed</b>: An abstract approach; interactive UX that encourages user agency in how the memories are assorted and arranged. Overall more dynamic and 'otherworldly'</p>
+</div>
+</li>
+</ol>
+</section>
+
+<!-- 6 THE APP -->
+<section id="app" style="position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 48px); border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #B3ADC6"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: rgb(127, 162, 220); box-shadow: rgb(127, 162, 220) 0px 0px 10px"></span>04 · The app</p>
+<h2 style="margin: 0; font-size: clamp(32px, 5vw, 60px); font-weight: 200; line-height: 1.1; letter-spacing: -0.015em">Step back inside</h2>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; position: relative">
+<figure style="flex: 999 1 560px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video src="assets/reverie-demo.mp4" poster="assets/reverie-demo-poster.jpg" controls muted playsinline preload="none" aria-label="Screen recording of Reverie: one complete flow through the app" style="display: block; width: 100%; height: auto; aspect-ratio: 2410 / 1500; border-radius: 24px; background: #0B0A12; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.45)"></video>
+<figcaption style="font-size: 14px; color: #B3ADC6">One complete flow, from the overview to re-living a memory.</figcaption>
+</figure>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<h3 style="margin: 0; font-size: 22px; font-weight: 400">Try it yourself</h3>
+<img loading="lazy" src="assets/qr-demo.svg" alt="QR code that opens the Reverie demo" style="width: 100%; max-width: 220px; aspect-ratio: 1; border-radius: 16px; display: block">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #D6D1E4">Scan to open the demo on your phone, or open it in this browser.</p>
+<a class="btn" href="https://des112-f26.github.io/reverie-site/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #F1EEF8; color: #12101B; text-decoration: none; font-size: 16px; font-weight: 500">Open the live demo</a>
+</div>
+</div>
+
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04)"><span style="font-size: 18px; font-weight: 400">Chapters, not dates</span><span style="font-size: 15px; line-height: 1.5; color: #D6D1E4">Memories gather into five clusters you can drag and reshape into a ring, a timeline or a wave.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04)"><span style="font-size: 18px; font-weight: 400">Colored by feeling</span><span style="font-size: 15px; line-height: 1.5; color: #D6D1E4">Joy, nostalgia, calm, awe and grief each glow their own color, and you can filter by any of them.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04)"><span style="font-size: 18px; font-weight: 400">Search how you remember</span><span style="font-size: 15px; line-height: 1.5; color: #D6D1E4">Type a year, a decade like “90s”, a person or a thing, and the matching memories light up.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04)"><span style="font-size: 18px; font-weight: 400">Re-experience</span><span style="font-size: 15px; line-height: 1.5; color: #D6D1E4">A memory opens into a full-screen burst, then points you to the memories it drifts toward.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,.04)"><span style="font-size: 18px; font-weight: 400">Bring your photos</span><span style="font-size: 15px; line-height: 1.5; color: #D6D1E4">Connect a library or pick photos, and Reverie suggests moments worth highlighting.</span></li>
+</ul>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; font-size: 26px; font-weight: 300">Icon and wordmark</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<figure style="flex: 1 1 280px; margin: 0; display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 4vw, 28px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,194,74,.45)">
+<img src="assets/reverie-icon.jpg" alt="Final Reverie icon: four glass orbs linked like a constellation" style="width: min(240px, 100%); aspect-ratio: 1; border-radius: 22%; display: block; box-shadow: 0 0 50px rgba(255,194,74,.2)">
+<figcaption style="font-size: 15px; line-height: 1.5; color: #E4E0EF"><strong style="font-weight: 500; color: #F1EEF8">Final icon · Constellation</strong><br>Four glass orbs, one per feeling (joy, nostalgia, awe, calm), joined by faint threads, the way memories drift toward each other in the app.</figcaption>
+</figure>
+<figure style="flex: 999 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: clamp(20px, 4vw, 28px); border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,194,74,.45)">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 0"><img loading="lazy" src="assets/reverie-wordmark-on-dark.png" alt="Final Reverie wordmark: lowercase rounded letters, the dot of the i a glowing gold orb" style="width: 100%; max-width: 620px; height: auto; display: block; border-radius: 16px"></div>
+<figcaption style="font-size: 15px; line-height: 1.5; color: #E4E0EF"><strong style="font-weight: 500; color: #F1EEF8">Final wordmark</strong><br>Soft, rounded lowercase. The dot of the i is a glowing gold orb, a single memory lighting up.</figcaption>
+</figure>
+</div>
+<h4 style="margin: 8px 0 0; font-size: 18px; font-weight: 400; color: #D6D1E4">Earlier directions</h4>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 20px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<svg role="img" aria-label="Icon A: a single still orb" width="96" height="96" viewBox="0 0 96 96"><defs><radialGradient id="icA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A58CFF"></stop><stop offset="1" stop-color="#2A2350"></stop></radialGradient></defs><rect width="96" height="96" rx="22" fill="#1E1A2E"></rect><circle cx="48" cy="48" r="26" fill="url(#icA)"></circle></svg>
+<figcaption style="text-align: center; font-size: 14px; line-height: 1.45; color: #D6D1E4"><strong style="font-weight: 500; color: #F1EEF8">A · Still orb</strong><br>Clear, but reads as a button, not a memory.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 20px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<svg role="img" aria-label="Icon B: three orbs as a constellation" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#1E1A2E"></rect><path d="M30 60L50 34L68 56" stroke="#9E98B4" stroke-width="1.2" fill="none"></path><circle cx="30" cy="60" r="9" fill="#F287A3"></circle><circle cx="50" cy="34" r="12" fill="#FFC24A"></circle><circle cx="68" cy="56" r="7" fill="#5CCFC2"></circle></svg>
+<figcaption style="text-align: center; font-size: 14px; line-height: 1.45; color: #D6D1E4"><strong style="font-weight: 500; color: #F1EEF8">B · Flat constellation</strong><br>The right structure, but flat; the final icon gives it glass and glow.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 20px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<svg role="img" aria-label="Icon C: a lowercase r inside an orb" width="96" height="96" viewBox="0 0 96 96"><defs><radialGradient id="icC" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F287A3"></stop><stop offset="1" stop-color="#3A1F3E"></stop></radialGradient></defs><rect width="96" height="96" rx="22" fill="#1E1A2E"></rect><circle cx="48" cy="48" r="28" fill="url(#icC)"></circle><text x="48" y="58" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="300" font-size="32" fill="#F1EEF8">r</text></svg>
+<figcaption style="text-align: center; font-size: 14px; line-height: 1.45; color: #D6D1E4"><strong style="font-weight: 500; color: #F1EEF8">C · Lettered orb</strong><br>Named, but the letter flattens the depth.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 20px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<svg role="img" aria-label="Icon D: a glowing orb with a highlight and mixed feeling colors" width="96" height="96" viewBox="0 0 96 96"><defs><radialGradient id="icD" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A58CFF"></stop><stop offset="1" stop-color="#3A2F6A"></stop></radialGradient><radialGradient id="icDp" cx="68%" cy="66%" r="40%"><stop offset="0" stop-color="#F287A3"></stop><stop offset="1" stop-color="#F287A3" stop-opacity="0"></stop></radialGradient><radialGradient id="icDt" cx="28%" cy="70%" r="36%"><stop offset="0" stop-color="#5CCFC2"></stop><stop offset="1" stop-color="#5CCFC2" stop-opacity="0"></stop></radialGradient><radialGradient id="icDh" cx="34%" cy="28%" r="22%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient></defs><rect width="96" height="96" rx="22" fill="#12101B"></rect><circle cx="48" cy="48" r="30" fill="url(#icD)"></circle><circle cx="48" cy="48" r="30" fill="url(#icDp)"></circle><circle cx="48" cy="48" r="30" fill="url(#icDt)"></circle><circle cx="48" cy="48" r="30" fill="url(#icDh)"></circle></svg>
+<figcaption style="text-align: center; font-size: 14px; line-height: 1.45; color: #E4E0EF"><strong style="font-weight: 500; color: #F1EEF8">D · Feeling orb</strong><br>One memory, many colors, but it hid that memories connect.</figcaption>
+</figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<span style="font-family: Georgia, serif; font-style: italic; font-size: clamp(36px, 9vw, 48px); line-height: 1">Reverie</span>
+<figcaption style="font-size: 14px; line-height: 1.45; color: #D6D1E4">Serif italic: romantic, but felt like a perfume brand.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<span style="font-size: clamp(26px, 7vw, 40px); font-weight: 500; letter-spacing: 0.2em; line-height: 1.2">REVERIE</span>
+<figcaption style="font-size: 14px; line-height: 1.45; color: #D6D1E4">Spaced caps: tidy, but too loud for something this quiet.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 4vw, 28px); border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1)">
+<span style="display: flex; align-items: center; gap: 12px; font-size: clamp(38px, 10vw, 52px); font-weight: 200; letter-spacing: -0.01em; line-height: 1"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.85) 0, transparent 30%), radial-gradient(circle at 66% 66%, #F287A3 0, transparent 50%), #A58CFF; box-shadow: 0 0 18px rgba(165,140,255,.6)"></span>reverie</span>
+<figcaption style="font-size: 14px; line-height: 1.45; color: #E4E0EF">Thin lowercase with a separate orb: close, but the orb sat apart from the name. The final wordmark moves it onto the i.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+
+
+</main>
+
+<footer style="position: relative; max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 48px) 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #9E98B4">
+<span>reverie · memory keeps meaning</span>
+<a href="#top" style="padding: 12px 0">Back to top</a>
+</footer>
+
+</div>
+</body>
+</html>
